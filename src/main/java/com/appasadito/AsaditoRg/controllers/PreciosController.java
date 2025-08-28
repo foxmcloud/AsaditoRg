@@ -28,11 +28,6 @@ public class PreciosController {
     }
 
     @GetMapping("/precios/ultimos")
-    public List<Object[]> obtenerUltimosPreciosPorLocalYProducto() {
-        return preciosrepository.obtenerUltimosPreciosPorLocalYProducto();
-    }
-
-    @GetMapping("/precios/ultimos2")
     public List<ProductoPrecioDTO> obtenerUltimosPrecios() {
         // Llamamos al repositorio para obtener los últimos precios agrupados por local y producto
         return preciosService.obtenerUltimosPrecios();

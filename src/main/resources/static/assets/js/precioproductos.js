@@ -12,7 +12,7 @@ Vue.createApp({
 
     methods: {
             getData() {
-                axios.get("api/precios/ultimos2")
+                axios.get("api/precios/ultimos")
                       .then((response) => {
                         this.productosInfo = response.data;
 

@@ -12,19 +12,6 @@ import java.util.List;
 
 public interface PreciosRepository extends JpaRepository<Precios, Integer> {
 
-    @Query(value = "SELECT l.nombre AS localNombre, p.nombre AS productoNombre, " +
-            "       (SELECT pr.precio FROM precios pr WHERE pr.productos_id = p.id " +
-            "        AND pr.locales_id = l.id ORDER BY pr.fecha DESC LIMIT 1) AS ultimoPrecio, " +
-            "       (SELECT pr.fecha FROM precios pr WHERE pr.productos_id = p.id " +
-            "        AND pr.locales_id = l.id ORDER BY pr.fecha DESC LIMIT 1) AS ultimaFecha " + // Fecha agregada
-            "FROM productos p " +
-            "JOIN precios pr ON pr.productos_id = p.id " +
-            "JOIN locales l ON pr.locales_id = l.id " +
-            "GROUP BY l.id, p.id " +
-            "ORDER BY l.nombre ASC, p.nombre ASC", nativeQuery = true)
-    List<Object[]> obtenerUltimosPreciosPorLocalYProducto();
-
-    // Consulta personalizada para obtener los últimos precios por producto y local
     @Query("SELECT p.local.nombre AS localNombre, p.producto.nombre AS productoNombre, p.precio AS precio, p.fecha AS fecha, p.local.direccion AS direccion " +
             "FROM Precios p " +
             "WHERE p.fecha = (SELECT MAX(p2.fecha) FROM Precios p2 " +

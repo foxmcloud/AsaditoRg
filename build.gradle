@@ -25,7 +25,8 @@ dependencies {
 	implementation 'org.apache.poi:poi:5.2.3'      // Clases básicas de POI
 	implementation 'org.apache.poi:poi-ooxml:5.2.3' // Para leer/crear archivos .xlsx
 	implementation 'org.jsoup:jsoup:1.17.2'
-	runtimeOnly 'com.mysql:mysql-connector-j'
+	//runtimeOnly 'com.mysql:mysql-connector-j'
+	runtimeOnly 'org.postgresql:postgresql' // PostgreSQL Conexion
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
